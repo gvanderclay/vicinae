@@ -17,6 +17,10 @@
 #include "set-default-terminal-view-host.hpp"
 #endif
 
+#ifdef Q_OS_MACOS
+#include "search-menu-items-view-host.hpp"
+#endif
+
 namespace {
 
 class SystemRunCommand : public BuiltinCallbackCommand {
@@ -269,6 +273,23 @@ class SetDefaultTerminal : public BuiltinViewCommand<SetDefaultTerminalViewHost>
 };
 #endif
 
+#ifdef Q_OS_MACOS
+class SearchMenuItemsCommand : public BuiltinViewCommand<SearchMenuItemsViewHost> {
+  QString id() const override { return "search-menu-items"; }
+  QString name() const override {
+    return QCoreApplication::translate("SearchMenuItemsCommand", "Search Menu Items");
+  }
+  QString description() const override {
+    return QCoreApplication::translate("SearchMenuItemsCommand",
+                                       "Search commands from the active app's menu bar");
+  }
+  std::vector<QString> keywords() const override { return {"menu", "command", "action"}; }
+  ImageURL iconUrl() const override {
+    return ImageURL::builtin(BuiltinIcon::CommandSymbol).setBackgroundTint(SemanticColor::Cyan);
+  }
+};
+#endif
+
 } // namespace
 
 class SystemExtension : public BuiltinCommandRepository {
@@ -293,6 +314,10 @@ public:
     registerCommand<SetVolumeCommand<25, BuiltinIcon::SpeakerLow>>();
     registerCommand<SetVolumeCommand<0, BuiltinIcon::SpeakerOff>>();
     registerCommand<ToggleMuteCommand>();
+
+#ifdef Q_OS_MACOS
+    registerCommand<SearchMenuItemsCommand>();
+#endif
 
 #ifdef Q_OS_LINUX
     // set default terminal using xdg-terminal-exec

@@ -704,6 +704,10 @@ if (APPLE)
 		src/services/autostart/macos-login-item.mm
 		src/services/desktop-notification/macos/macos-notification-client.hpp
 		src/services/desktop-notification/macos/macos-notification-client.mm
+		src/services/menu-items/macos-menu-item-service.hpp
+		src/services/menu-items/macos-menu-item-service.mm
+		src/qml/search-menu-items-view-host.hpp
+		src/qml/search-menu-items-view-host.cpp
 	)
 	set_source_files_properties(
 		src/ui/image/mac-file-icon-loader.mm
@@ -725,6 +729,7 @@ if (APPLE)
 		src/services/permissions/macos-permission-service.mm
 		src/services/autostart/macos-login-item.mm
 		src/services/desktop-notification/macos/macos-notification-client.mm
+		src/services/menu-items/macos-menu-item-service.mm
 		PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
 	list(APPEND LIBS "-framework ServiceManagement" "-framework UserNotifications")
 
